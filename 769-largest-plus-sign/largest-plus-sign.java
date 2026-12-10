@@ -1,42 +1,67 @@
+import java.util.*;
+
 class Solution {
-    public int up(int[][]dp,int i,int j){
-        if(i<0||dp[i][j]==-1 )return 0;
-        return 1+up(dp,i-1,j);
-    }
-    public int down(int[][]dp,int i,int j){
-        if( i==dp.length || dp[i][j]==-1)return 0;
-        return 1+down(dp,i+1,j);
-    }
-    public int left(int[][]dp,int i,int j){
-        if(dp[i][j]==-1)return 0;
-        return dp[i][j];
-    }
-    public int right(int[][]dp,int i,int j){
-        if(j==dp.length|| dp[i][j]==-1 )return 0;
-        return 1+right(dp,i,j+1);
-    }
     public int orderOfLargestPlusSign(int n, int[][] mines) {
-        int [][]dp=new int[n][n];
-        for(int []m:mines){
-            dp[m[0]][m[1]]=-1;
-        }
-        for(int i=0;i<n;i++){
-            if(dp[i][0]!=-1)dp[i][0]=1;
-            for(int j=1;j<n;j++){
-                if(dp[i][j]==-1)continue;
-                if(dp[i][j-1]!=-1)dp[i][j]=dp[i][j-1]+1;
-                else dp[i][j]=1;
+        int[][] grid = new int[n][n];
+        int[][] left = new int[n][n];
+        int[][] right = new int[n][n];
+        int[][] up = new int[n][n];
+        int[][] down = new int[n][n];
+
+        for(int[] row : grid) Arrays.fill(row, 1);
+
+        for(int[] mine : mines)
+            grid[mine[0]][mine[1]] = 0;
+
+        for(int i = 0; i < n; i++) {
+            int last = -1;
+
+            for(int j = 0; j < n; j++) {
+                if(grid[i][j] == 0) last = j;
+                left[i][j] = last;
+            }
+
+            last = n;
+
+            for(int j = n - 1; j >= 0; j--) {
+                if(grid[i][j] == 0) last = j;
+                right[i][j] = last;
             }
         }
-        int ans=0;
-        for(int i=0;i<n;i++){
-            for(int j=0;j<n;j++){
-                if(dp[i][j]==-1)continue;
-                int m1=Math.min(up(dp,i,j),down(dp,i,j));
-                int m2=Math.min(left(dp,i,j),right(dp,i,j));
-                ans=Math.max(ans,Math.min(m1,m2));
+
+        for(int j = 0; j < n; j++) {
+            int last = -1;
+
+            for(int i = 0; i < n; i++) {
+                if(grid[i][j] == 0) last = i;
+                up[i][j] = last;
+            }
+
+            last = n;
+
+            for(int i = n - 1; i >= 0; i--) {
+                if(grid[i][j] == 0) last = i;
+                down[i][j] = last;
             }
         }
+
+        int ans = 0;
+
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < n; j++) {
+                if(grid[i][j] == 0) continue;
+
+                int a = j - left[i][j];
+                int b = right[i][j] - j;
+                int c = i - up[i][j];
+                int d = down[i][j] - i;
+
+                int order = Math.min(Math.min(a, b), Math.min(c, d));
+
+                ans = Math.max(ans, order);
+            }
+        }
+
         return ans;
     }
 }
