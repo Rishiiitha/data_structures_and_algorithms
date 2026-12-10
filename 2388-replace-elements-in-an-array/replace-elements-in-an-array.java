@@ -7,7 +7,6 @@ class Solution {
             if(hm.containsKey(operations[i][0])){
                 nums[hm.get(operations[i][0])]=operations[i][1];
                 hm.put(operations[i][1],hm.get(operations[i][0]));
-                hm.remove(operations[i][0]);
             }
         }
         return nums;
