@@ -1,8 +1,6 @@
 class Solution {
     public int maxOperations(int[] nums, int k) {
-        Arrays.sort(nums);
-        int n=nums.length;
-        int l=0,r=n-1,op=0;
+        int op=0;
         HashMap<Integer,Integer>hm=new HashMap<>();
         for(int num:nums)hm.put(num,hm.getOrDefault(num,0)+1);
         for(int key:hm.keySet()){
