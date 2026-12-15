@@ -10,8 +10,7 @@ class Solution {
                 prev=r;
                 skip=1;
             }
-            int ans=r-l+1-skip;
-            if(skip==0)ans--;
+            int ans=r-l;
             res=Math.max(ans,res);
             r++;
         }
