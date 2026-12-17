@@ -6,6 +6,7 @@ class Solution {
         if(target<0)return;
         for(int i=prev;i<candidates.length;i++){
             int num=candidates[i];
+            if(num>target)continue;
             curr.add(num);
             find(candidates,target-num,curr,i);
             curr.remove(curr.size()-1);
