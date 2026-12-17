@@ -1,42 +1,28 @@
 class Solution {
-
-    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
-        List<List<Integer>> list = new LinkedList<List<Integer>>();
-        Arrays.sort(candidates);
-        backtrack(list, new ArrayList<Integer>(), candidates, target, 0);
-        return list;
-    }
-
-    private void backtrack(
-        List<List<Integer>> answer,
-        List<Integer> tempList,
-        int[] candidates,
-        int totalLeft,
-        int index
-    ) {
-        if (totalLeft < 0) return;
-        else if (totalLeft == 0) { // Add to the answer array, if the sum is equal to target.
-            answer.add(new ArrayList<>(tempList));
-        } else {
-            for (
-                int i = index;
-                i < candidates.length && totalLeft >= candidates[i];
-                i++
-            ) {
-                if (i > index && candidates[i] == candidates[i - 1]) continue;
-                // Add it to tempList.
-                tempList.add(candidates[i]);
-                // Check for all possible scenarios.
-                backtrack(
-                    answer,
-                    tempList,
-                    candidates,
-                    totalLeft - candidates[i],
-                    i + 1
-                );
-                // Backtrack the tempList.
-                tempList.remove(tempList.size() - 1);
-            }
+    List<List<Integer>>res=new ArrayList<>();
+    public void find(int target,List<Integer>curr,int prev,int []cnt){
+        //System.out.println(curr+" "+target);
+        if(target==0){res.add(new ArrayList<>(curr));return;}
+        if(target<0)return;
+        for(int i=prev;i<=50;i++){
+            if(i>target || cnt[i]<1)continue;
+            cnt[i]--;
+            curr.add(i);
+            find(target-i,curr,i,cnt);
+            cnt[i]++;
+            curr.remove(curr.size()-1);
         }
+    }
+    public List<List<Integer>> combinationSum2(int[] candidates, int target) {
+        int []cnt=new int[50+1];
+        for(int num:candidates)cnt[num]++;
+        for(int i=1;i<=50;i++){
+            if(cnt[i]<1)continue;
+            List<Integer>curr=new ArrayList<Integer>();
+            curr.add(i);
+            cnt[i]--;
+            find(target-i,curr,i,cnt);
+        }
+        return res;
     }
 }
