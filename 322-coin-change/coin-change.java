@@ -1,17 +1,17 @@
 class Solution {
-    public int find(int amt,int coin,int[]dp){
-        if(amt<coin)return Integer.MAX_VALUE-1;
-        else return 1+dp[amt-coin];
-    }
+    
     public int coinChange(int[] coins, int amount) {
+        if(amount==0)return 0;
         int []dp=new int[amount+1];
         for(int i=1;i<=amount;i++){
-            int min=Integer.MAX_VALUE-1;
-            for(int coin:coins)min=Math.min(min,find(i,coin,dp));
-            dp[i]=min;
-            //System.out.println(dp[i]+" "+i);
+            dp[i]=amount+1;
+            for(int coin:coins){
+                if(i>=coin && dp[i-coin]!=amount+1){
+                    dp[i]=Math.min(dp[i],dp[i-coin]+1);
+                }
+            }
         }
-        if(dp[amount]==Integer.MAX_VALUE-1)return -1;
+        if(dp[amount]==amount+1)return -1;
         return dp[amount];
     }
 }
