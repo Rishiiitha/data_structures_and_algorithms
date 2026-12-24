@@ -1,27 +1,30 @@
 class Solution {
-    int xtra=0;
-    public void dfs(List<List<Integer>>adj,int node,int []vis){
-        vis[node]=1;
-        for(int nei:adj.get(node)){if(vis[nei]==0)dfs(adj,nei,vis);else xtra++;}
-        return;
+    int[] parent;
+    int find(int connection) {
+        if(parent[connection] != connection) {
+            parent[connection] = find(parent[connection]);
+        }
+        return parent[connection];
     }
     public int makeConnected(int n, int[][] connections) {
-        int []vis=new int[n];
-        List<List<Integer>>adj=new ArrayList<>();
-        for(int i=0;i<n;i++)adj.add(new ArrayList<>());
-        for(int []c:connections){
-            adj.get(c[0]).add(c[1]);
-            adj.get(c[1]).add(c[0]);
+        int lines = connections.length;
+        if(n-1 > lines) {
+            return -1;
         }
-        int c=0;
-        for(int i=0;i<n;i++){
-            if(vis[i]==0){
-                dfs(adj,i,vis);
-                c++;
+        int count = n;
+        parent = new int[n];
+        for(int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+        for(int[] connection : connections) {
+            int ra = find(connection[0]);
+            int rb = find(connection[1]);
+            if(ra == rb) {
+                continue;
             }
+            parent[ra] = rb;
+            count--;
         }
-        xtra-=connections.length;
-        if(xtra<c-1)return -1;
-        return c-1;
+        return count-1;
     }
 }
