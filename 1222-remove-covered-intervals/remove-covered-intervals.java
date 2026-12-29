@@ -1,6 +1,5 @@
 class Solution {
     public int removeCoveredIntervals(int[][] intervals) {
-        Arrays.sort(intervals,(a,b)->Integer.compare(b[1],a[1]));
         int[]prev=intervals[0];
         int res=0,n=intervals.length;
         for(int i=0;i<n;i++){
